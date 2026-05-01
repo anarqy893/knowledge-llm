@@ -118,6 +118,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "second-brain/wiki/concepts/universal-self-concern.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -127,7 +128,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks"
+              "title": "Backlinks for universal-self-concern"
             }
           },
           {
@@ -136,11 +137,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "second-brain/wiki/concepts/universal-self-concern.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links"
+              "title": "Outgoing links from universal-self-concern"
             }
           },
           {
@@ -178,12 +180,13 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "second-brain/wiki/concepts/universal-self-concern.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline"
+              "title": "Outline of universal-self-concern"
             }
           }
         ]
@@ -206,9 +209,13 @@
   },
   "active": "8328c0794bbd0744",
   "lastOpenFiles": [
+    "second-brain/wiki/concepts/compassion-from-shared-suffering.md",
+    "second-brain/raw/articles/The Logic of Practice.md",
     "second-brain/wiki/concepts/taking-goal-as-path.md",
-    "second-brain/wiki/concepts/self-as-object-for-others.md",
     "second-brain/wiki/concepts/nonduality.md",
+    "second-brain/wiki/concepts/cultural-blindness.md",
+    "second-brain/wiki/concepts/universal-self-concern.md",
+    "second-brain/wiki/concepts/self-as-object-for-others.md",
     "second-brain/wiki/concepts/headlessness.md",
     "second-brain/wiki/concepts/illusion-of-self.md",
     "second-brain/wiki/concepts/meditation-as-essential-practice.md",
@@ -227,10 +234,6 @@
     "second-brain/wiki/concepts/self-consciousness-in-presence-of-other.md",
     "second-brain/wiki/concepts/sartre-and-self-formation.md",
     "second-brain/wiki/concepts/self-other-connection.md",
-    "second-brain/wiki/concepts/fundamental-theory-of-mind.md",
-    "second-brain/wiki/concepts/theory-of-mind.md",
-    "second-brain/wiki/concepts/relief-through-recognition.md",
-    "second-brain/wiki/concepts/consciousness-as-space.md",
-    "second-brain/wiki/concepts/micro-expressions-in-social-interaction.md"
+    "second-brain/wiki/concepts/fundamental-theory-of-mind.md"
   ]
 }
