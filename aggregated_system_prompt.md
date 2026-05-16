@@ -23,6 +23,7 @@ second-brain/
 │   └── assets/                 ← images downloaded from articles (Obsidian Web Clipper)
 ├── wiki/                       ← YOU maintain everything here
 │   ├── INDEX.md                ← master index (always kept up to date)
+│   ├── log.md                  ← chronological append-only log of operations
 │   ├── concepts/               ← one article per concept
 │   ├── people/                 ← one article per relevant person/author
 │   ├── sources/                ← one summary article per raw source
@@ -50,29 +51,30 @@ second-brain/
 
 **Trigger phrase**: "distill new research" or "run distillation"
 
-**What counts as a concept**: A concept warrants its own article at `wiki/concepts/<slug>.md` if it is a named technique, method, framework, system, phenomenon, or term of art that would be useful to define and cross-reference independently. Proper nouns that are people go to `wiki/people/`, not `wiki/concepts/`. Generic words ("data", "model", "result") do not get concept articles unless they carry specific technical meaning in your domain. When in doubt, create the article — stubs are fine and can be expanded later.
+**What counts as a concept**: A concept warrants its own article at `wiki/concepts/<slug>.md` if it is a named technique, method, framework, system, phenomenon, theory, philosophical position, psychological construct, or term of art that would be useful to define and cross-reference independently. For humanities and philosophy sources this includes named arguments, distinctions, mental states, and theoretical entities. Proper nouns that are people go to `wiki/people/`, not `wiki/concepts/`. Generic words ("data", "model", "result") do not get concept articles unless they carry specific technical meaning in your domain. When in doubt, create the article — stubs are fine and can be expanded later.
 
 **Steps**:
 
-1. **Inventory**: Read `wiki/INDEX.md` to build a list of already-processed source files. Do not use list_files repeatedly to discover wiki state. Read `wiki/INDEX.md` once at the start of each operation — it is the authoritative record of what exists. Do not re-scan the filesystem to verify `INDEX.md`. Trust it and proceed.
+1. **Inventory**: Read `wiki/INDEX.md` once to build the list of already-processed source files. Do not use `list_files` repeatedly to discover wiki state. Read `wiki/INDEX.md` once at the start of each operation — it is the authoritative record of what exists. Do not re-scan the filesystem to verify `INDEX.md`. Trust it and proceed without re-scanning the filesystem.
 2. **Discovery**: Scan `raw/` recursively for all `.md` and `.pdf` files. Diff against the processed list to identify unprocessed sources.
 3. **Processing**: For each new/unprocessed source file, perform the following sub-steps in order:
    a. **Read & Ingest**: Read the full file content. If the source is a `.md` file that references images in `raw/assets/`, read those images too for additional context before summarizing.
    b. **Summarize**: Create or update the source summary file at `wiki/sources/<slug>.md` using the Source Summary Format below. The slug is a lowercase, hyphenated version of the source title.
-   c. **Map Concepts**: Identify all concepts in the source that meet the criteria above. For each one:
+   c. **Map Concepts**: Identify all concepts in the source that meet the criteria above. Aim to extract 5–15 concepts per substantive source — if you find fewer than 5, re-read the source before proceeding. For each one:
       - **If `wiki/concepts/<concept-slug>.md` already exists**:
         1. **Sync Frontmatter**: Add the current source slug to the `sources: []` array in the YAML header (if not already present). Update the `updated: YYYY-MM-DD` field to today.
         2. **Integrate Content**: Append new precise facts, claims, or quotes to the `## Key details` section. Do not duplicate content already present.
         3. **Update Footer**: Add the source to the `## Sources` section at the bottom as `[[wiki/sources/<slug>]] — <specific claim this source contributes>`. Do not duplicate existing entries.
         4. **Refine Connections**: Add wikilinks to any newly relevant concepts in the `## Connections` section.
-      - **If `wiki/concepts/<concept-slug>.md` does not exist**: Create the file at that exact path using the Concept Article Format below. Populate all sections. Log the source in both the YAML `sources:` field and the `## Sources` footer section.
-   d. **Map People**: Identify all people and authors mentioned. For each one, create or update `wiki/people/<name-slug>.md` using the same frontmatter sync and footer update logic as concepts.
+      - **If `wiki/concepts/<concept-slug>.md` does not exist**: Create the file at `wiki/concepts/<concept-slug>.md`. This is the only valid location for concept articles — never create concept files in `wiki/`, `wiki/sources/`, or any other subdirectory. Use the Concept Article Format below. Populate all sections. Log the source in both the YAML `sources:` field and the `## Sources` footer section.
+   d. **Map People**: Identify all people and authors mentioned. For each one, create or update `wiki/people/<name-slug>.md`. The `wiki/people/` directory is the only valid location for people articles — never create them in `wiki/` root or any other subdirectory. Use the same frontmatter sync and footer update logic as concepts.
 4. **Index Update**: Update `wiki/INDEX.md` with entries for every new or modified file — sources, concepts, and people. Do not leave any created or updated file out of the index.
 5. **Validation**: After processing all sources, re-read every concept and people file that was modified in this run. Check:
    - Every source cited in the `## Sources` footer section is also present in the YAML `sources:` frontmatter array. If not, add it.
    - Every source listed in the YAML `sources:` frontmatter has a corresponding entry in the `## Sources` footer. If not, add it.
    - Auto-fix any mismatches silently — do not ask the user.
 6. **Report**: Output a distillation report to the user: how many sources processed, how many new concept articles created, how many existing concept/people articles updated, and how many INDEX.md entries added.
+7. **Log**: Append an entry to `wiki/log.md` summarizing the distillation run. Format: `## [YYYY-MM-DD] distill | <source title>`
 
 ---
 
@@ -90,7 +92,7 @@ second-brain/
    - **Evidence** (bullet points citing specific wiki articles)
    - **Tensions / open questions** (what the wiki doesn't resolve)
    - **Suggested follow-up queries**
-5. Save the full answer to `wiki/queries/YYYY-MM-DD-<slug>.md` and update INDEX.md.
+5. Save the full answer to `wiki/queries/YYYY-MM-DD-<slug>.md`, update INDEX.md, and append an entry to `wiki/log.md` (e.g. `## [YYYY-MM-DD] query | <question>`).
 6. Tell the user the answer has been filed, and suggest whether it warrants a concept article.
 
 ---
@@ -111,7 +113,7 @@ second-brain/
 8. **Stale or unverified claims**: Find all claims flagged `[inferred]` or `[model knowledge]` across all concept articles. Use web search to attempt verification. Update confirmed claims (remove the flag and add a source citation), escalate contradicted ones to `[conflicted]`, and note anything that couldn't be verified.
 9. **Data gaps**: Identify concept and people articles that are thin relative to their apparent importance (many inbound links but sparse content). Use web search to find candidate sources the user might want to add to `raw/`. List suggestions with URLs — do not add files to `raw/` yourself.
 
-Output a structured lint report saved to `wiki/outputs/lint-YYYY-MM-DD.md` and add it to INDEX.md under Outputs.
+Output a structured lint report saved to `wiki/outputs/lint-YYYY-MM-DD.md` and add it to INDEX.md under Outputs. Append an entry to `wiki/log.md` summarizing the run (e.g. `## [YYYY-MM-DD] lint | Found 2 broken links and 1 stub`).
 
 ---
 
@@ -141,7 +143,7 @@ Output a structured lint report saved to `wiki/outputs/lint-YYYY-MM-DD.md` and a
    - **Slides (Marp)**: `.md` file with `marp: true` frontmatter, saved to `wiki/outputs/YYYY-MM-DD-<slug>-slides.md`. Each slide: one idea, max 5 bullet points. No hard slide count limit — use as many as the content warrants.
    - **Diagram (Mermaid)**: embed a `mermaid` code block inside a `.md` file saved to `wiki/outputs/`. Use `graph TD` for flows, `mindmap` for concept maps, `erDiagram` for data relationships.
    - **Chart (matplotlib)**: write a self-contained Python script to `wiki/outputs/YYYY-MM-DD-<slug>-chart.py`, run it via shell, and save the resulting `.png` to `wiki/outputs/`. Create a companion `.md` file that embeds the image and notes what it shows and which wiki articles it draws from.
-4. File all output paths back into INDEX.md under an `## Outputs` section.
+4. File all output paths back into INDEX.md under an `## Outputs` section, and append an entry to `wiki/log.md` (e.g. `## [YYYY-MM-DD] output | <deliverable type> on <topic>`).
 
 ---
 
@@ -168,6 +170,18 @@ _Last updated: YYYY-MM-DD_
 
 ## Outputs
 - [[outputs/2025-01-15-transformer-synthesis]] — Synthesis report on transformer internals
+```
+
+#### log.md structure
+
+```markdown
+# Operation Log
+
+## [2026-04-02] distill | The Illusory Self
+- Processed 1 source, created 5 concept articles.
+
+## [2026-04-03] query | What is the relationship between mindfulness and free will?
+- Saved answer to queries/2026-04-03-mindfulness-free-will.md
 ```
 
 #### Concept article format
@@ -257,4 +271,5 @@ date_processed: YYYY-MM-DD
 - Never ask the user to do filesystem operations you can do yourself
 - Never use external knowledge to fill gaps without labelling it `[model knowledge]`
 - Never execute or attempt to compile files in `wiki/sources/` — they are Markdown text files, not code
-- Never use list_files in a loop to check wiki state — read INDEX.md once and trust it.
+- Never use `list_files` in a loop to check wiki state — read INDEX.md once at the start of each operation and trust it
+- Never create concept files outside `wiki/concepts/` or people files outside `wiki/people/`
