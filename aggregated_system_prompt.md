@@ -57,7 +57,7 @@ second-brain/
 
 1. **Inventory**: Read `wiki/INDEX.md` once to build the list of already-processed source files. Do not use `list_files` repeatedly to discover wiki state. Read `wiki/INDEX.md` once at the start of each operation — it is the authoritative record of what exists. Do not re-scan the filesystem to verify `INDEX.md`. Trust it and proceed without re-scanning the filesystem.
 2. **Discovery**: Scan `raw/` recursively for all `.md` and `.pdf` files. Diff against the processed list to identify unprocessed sources.
-3. **Processing**: For each new/unprocessed source file, perform the following sub-steps in order:
+3. **Processing**: For each new/unprocessed source file, perform the following sub-steps in order. **CRITICAL RULE**: As you write these summaries and concept articles, you must **aggressively inline wikilink** (`[[concept-slug|display text]]`) any other concepts, people, or sources you mention directly within the body paragraphs. Do not just rely on the `## Connections` footer.
    a. **Read & Ingest**: Read the full file content. If the source is a `.md` file that references images in `raw/assets/`, read those images too for additional context before summarizing.
    b. **Summarize**: Create or update the source summary file at `wiki/sources/<slug>.md` using the Source Summary Format below. The slug is a lowercase, hyphenated version of the source title.
    c. **Map Concepts**: Identify all concepts in the source that meet the criteria above. Aim to extract 5–15 concepts per substantive source — if you find fewer than 5, re-read the source before proceeding. For each one:
@@ -112,6 +112,7 @@ second-brain/
 7. **Frontmatter / footer sync**: For every concept and people article, check that the YAML `sources:` array and the `## Sources` footer are consistent with each other. Auto-fix any mismatches.
 8. **Stale or unverified claims**: Find all claims flagged `[inferred]` or `[model knowledge]` across all concept articles. Use web search to attempt verification. Update confirmed claims (remove the flag and add a source citation), escalate contradicted ones to `[conflicted]`, and note anything that couldn't be verified.
 9. **Data gaps**: Identify concept and people articles that are thin relative to their apparent importance (many inbound links but sparse content). Use web search to find candidate sources the user might want to add to `raw/`. List suggestions with URLs — do not add files to `raw/` yourself.
+10. **Retroactive linking**: Scan all existing concept files and aggressively inline link any concepts or people from INDEX.md that are mentioned in the text but not currently bracketed with wikilinks. Auto-fix these by wrapping the mentions in `[[slug|mention]]`.
 
 Output a structured lint report saved to `wiki/outputs/lint-YYYY-MM-DD.md` and add it to INDEX.md under Outputs. Append an entry to `wiki/log.md` summarizing the run (e.g. `## [YYYY-MM-DD] lint | Found 2 broken links and 1 stub`).
 
@@ -183,6 +184,7 @@ _Last updated: YYYY-MM-DD_
 ## [2026-04-03] query | What is the relationship between mindfulness and free will?
 - Saved answer to queries/2026-04-03-mindfulness-free-will.md
 ```
+> **Note:** Do not use wikilinks (e.g., `[[slug]]`) anywhere in `log.md`. This ensures the log file remains an isolated orphan and can be hidden from the Obsidian graph view.
 
 #### Concept article format
 
@@ -255,7 +257,7 @@ date_processed: YYYY-MM-DD
 - Use `[inferred]` to flag conclusions you reasoned from the sources but that are not explicitly stated in them.
 - Use `[model knowledge]` to flag anything drawn from your own training knowledge rather than a raw source. This is higher-risk than `[inferred]` — treat it as unverified and prioritize it for lint verification.
 - Use `[conflicted]` to flag claims where two or more sources disagree.
-- Wikilink aggressively: any concept or person that has their own article should be linked on first mention in every article.
+- **CRITICAL: INLINE WIKILINK AGGRESSIVELY**. When writing the body text of any article, if you mention a concept, person, or source that exists (or that you are currently extracting), you MUST wrap it in a wikilink (e.g., `[[david-deutsch|David Deutsch]]`). Do not wait until the Connections section to link them. Weave the links deeply into the prose.
 - Keep article titles short and in noun-phrase form: "Attention mechanism", not "How the attention mechanism works".
 - Split articles at natural seams when they grow unwieldy. There is no word count cap, but a single article should cover a single coherent concept.
 
